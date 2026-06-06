@@ -1,0 +1,128 @@
+<!-- [ default-button ] start -->
+<div class="col-sm-12 col-md-12 col-12">
+  <div class="row">
+    <button class="btn btn-outline-primary mb-4" (click)="volver()"
+      style="max-width: 200px;margin-left: auto;margin-right: 20px;">
+      <i class="feather icon-arrow-left"></i>
+      Volver a mis procesos
+    </button>
+  </div>
+  <app-card [hidHeader]=true class="table-xs" [options]="false">
+
+      <div class="process-card-header">
+        <div class="process-icon">
+          <i class="feather icon-file-text"></i>
+        </div>
+
+        <div class="process-header-content">
+          <h4>Información del proceso</h4>
+          <span>Seguimiento jurídico detallado del caso</span>
+        </div>
+      </div>
+
+      <div class="process-data-grid">
+
+        <div class="process-card">
+          <label>Nombre del proceso</label>
+          <span><b>{{proceso?.proceso}}</b></span>
+        </div>
+
+      <div class="process-card">
+          <label>Estado actual</label>
+          <span [class.bg-info]="proceso?.estadoActual==='DESCARGA SIMIT'"  [class.bg-info]="proceso?.estadoActual==='TUTELA'"  [class.bg-warning]="proceso?.estadoActual==='PROCESO INICIADO'" [class.bg-success]="proceso?.estadoActual==='Exitoso'" [class.bg-danger]="proceso?.estadoActual==='Negado'" class="badge m-r-5">{{proceso?.estadoActual}}</span>
+        </div>
+
+      <div class="process-card">
+          <label>Fecha de creación</label>
+          <span>{{proceso?.fecha}}</span>
+        </div>
+
+      <div class="process-card">
+          <label>Tiempo estimado</label>
+          <span>40 días calendario</span>
+        </div>
+      </div>
+    <div class="client-data-grid mt-4">
+
+      <div class="legal-timeline-wrapper">
+
+        <div class="timeline-header">
+          <h4>Estado del proceso</h4>
+
+          <p>
+            Esta información corresponde exactamente al mismo seguimiento visualizado por nuestros agentes legales.
+            Los tiempos promedio del proceso suelen tomar alrededor de 40 días calendario.
+            En cuanto tu proceso sea exitoso o negado, recibirás notificación inmediata.
+          </p>
+        </div>
+
+       <div class="timeline-progress-container">
+
+  <!-- Barra principal -->
+  <div class="timeline-progress-bar">
+    <div class="timeline-progress-fill" [ngClass]="getProgressClass()"></div>
+  </div>
+
+  <!-- Paso 1 -->
+  <div class="timeline-step completed"
+       [class.active]="proceso?.estadoActual === 'PROCESO INICIADO'">
+    <div class="step-circle">
+      <i class="feather icon-file-text"></i>
+    </div>
+    <div class="step-content">
+      <h5>Proceso iniciado</h5>
+      <span>Solicitud legal registrada</span>
+    </div>
+  </div>
+
+  <!-- Paso 2 -->
+  <div class="timeline-step completed"
+       [class.active]="proceso?.estadoActual === 'TUTELA'">
+    <div class="step-circle">
+      <i class="feather icon-shield"></i>
+    </div>
+    <div class="step-content">
+      <h5>Tutela</h5>
+      <span>Defensa jurídica en curso</span>
+    </div>
+  </div>
+
+  <!-- Paso 3 -->
+  <div class="timeline-step completed"
+       [class.active]="proceso?.estadoActual === 'DESCARGA SIMIT'">
+    <div class="step-circle">
+      <i class="feather icon-download-cloud"></i>
+    </div>
+    <div class="step-content">
+      <h5>Descarga SIMIT</h5>
+      <span>Actualización en sistema</span>
+    </div>
+  </div>
+
+  <!-- Paso 4 -->
+  <div class="timeline-step "
+      [class.completed]="proceso?.estadoActual !== 'Negado'" [class.canceled]="proceso?.estadoActual === 'Negado'"  [class.active]="proceso?.estadoActual === 'Exitoso'">
+    <div class="step-circle">
+      <i class="feather icon-check-circle" *ngIf="proceso?.estadoActual !== 'Negado'"></i>
+      <i class="feather icon-x-circle" *ngIf="proceso?.estadoActual === 'Negado'"></i>
+
+    </div>
+    <div class="step-content"  *ngIf="proceso?.estadoActual !== 'Negado'">
+      <h5>Exitoso</h5>
+      <span>Proceso finalizado correctamente</span>
+    </div>
+     <div class="step-content"  *ngIf="proceso?.estadoActual === 'Negado'">
+      <h5>Negado</h5>
+      <span>Proceso negado</span>
+    </div>
+  </div>
+
+</div>
+      </div>
+    </div>
+  </app-card>
+
+
+
+
+</div>

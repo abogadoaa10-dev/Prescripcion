@@ -1,0 +1,107 @@
+<div class="row">
+
+
+  <div class="container mt-4 col-sm-12 col-md-4 col-4" style="text-align: center;">
+    <h3 class="text-center">Cargar archivo Excel</h3>
+    <input type="file" (change)="onFileChange($event)" accept=".xlsx, .xls, .xlsm" class="form-control" />
+    @if(dataExcelUsers.length > 0){
+    <button type="button" class="btn btn-primary mt-2" (click)="cargar()">Cargar {{dataeExcelListosCarga.length}}
+      usuarios - {{dataExcelListoCargaProcess.length}} procesos</button>
+    }
+  </div>
+
+
+  <div class="col-sm-12 col-md-12 col-12 mt-5">
+    <app-card cardTitle="Registros cargados" [cardClass]="cardExpansive" class="table-xs"
+      style="overflow-x: auto;-webkit-overflow-scrolling: touch;" [options]="false">
+      <span class="m-2"><b>Listos para cargar: </b>{{dataeExcelListosCarga.length}}</span><span class="m-2"><b>Usuarios cargados: </b>{{dataExcelUsers.length}}</span><span class="m-2"><b>Procesos
+          cargados:</b> {{dataExcelProcess.length}}</span><span class="m-2"><b>Procesos asociados:</b>
+        {{procesosAsociados.length}}</span> <span class="m-2"><b>Procesos sin asociar:</b>
+        {{procesosSinAsociar.length}}</span>
+      <table class="table table-main  m-b-0" style=" width: 100%;     padding-top: 0px;">
+        <thead>
+          <tr>
+            <th>
+              <span>
+                Carga
+              </span>
+            </th>
+            <th>
+              <span>
+                Fecha
+              </span>
+            </th>
+            <th class="text-center">
+              <span>
+                Identificacion </span>
+            </th>
+            <th class="text-center">
+              <span>Nombres</span>
+            </th>
+            <th class="text-center">
+              <span>Numero de procesos</span>
+            </th>
+            <th class="text-center">
+              <span>Celular </span>
+            </th>
+            <th class="text-center">
+              <span>Correo </span>
+            </th>
+            <th class="text-center">
+              <span>Direccion </span>
+            </th>
+            <th class="text-center">
+              <span>Municipio </span>
+            </th>
+         
+          </tr>
+        </thead>
+        <tbody>
+
+          @for (process of dataExcelUsers; track process) {
+          <tr (click)="verDetalleProceso(process)" style="cursor: pointer;">
+            <td style="    text-align: center;padding-top: 5px;">
+              @if(process.listoCarga) { <b class="text-success">
+                <i style="    font-size: 25px; text-align: center;" class="feather icon-check-circle"></i>
+
+              </b> }
+
+            </td>
+            <td>
+              {{ process.fechaCarga | date:'dd/MM/yyyy' }}
+            </td>
+            <td class="text-center">
+              {{process.identificacion }}
+            </td>
+            <td class="text-center">
+              {{ process.nombres }}
+            </td>
+            <td class="text-center">
+              <b>{{ process?.procesos?.length }}</b>
+            </td>
+            <td class="text-center">
+              {{ process.celular }}
+            </td>
+            <td class="text-center">
+              {{ process.correo }}
+            </td>
+            <td class="text-center">
+              {{ process.direccion }}
+            </td>
+            <td class="text-center">
+              {{ process.municipio }}
+            </td>
+        
+
+          </tr>
+          }
+        </tbody>
+
+      </table>
+
+
+    </app-card>
+  </div>
+
+
+</div>

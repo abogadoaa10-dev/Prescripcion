@@ -1,0 +1,216 @@
+// =======================================
+//     Guía de estilos premium jurídico
+//     Abogado de tránsito - Jorge Alfredo Alcaraz
+// =======================================
+
+// Layout
+$header-height: 80px;
+$Menu-width: 235px;
+$Menu-collapsed-width: 70px;
+$soft-bg-level: -80%;
+
+// =======================================
+// Colores principales
+// =======================================
+$primary-color: #d6c3a3;      // Beige premium
+$warning-color: #b89b72;      // Dorado hover
+$danger-color: #a63a3a;       // Alertas legales
+$success-color: #3d6b52;      // Estado exitoso
+$purple-color: #8c7a5b;       // Beige oscuro elegante
+$info-color: #cbb38a;         // Beige informativo
+$secondary-color: #6f6a63;    // Gris cálido
+$default-color: #d6d6d6;
+$light-color: #faf8f3;        // Blanco cálido
+$dark-color: #0d0d0d;         // Negro profundo
+$inverse-color: $dark-color;
+$theme-border: #e8dfd2;
+
+// =======================================
+// Header
+// =======================================
+$header-dark-background: #0d0d0d;
+$header-dark-text-color: #faf8f3;
+
+$header-light-background: #faf8f3;
+$header-light-text-color: #0d0d0d;
+
+// =======================================
+// Menu
+// =======================================
+$menu-dark-background: #0d0d0d;
+$menu-dark-text-color: #d6c3a3;
+
+$menu-light-background: #faf8f3;
+$menu-light-text-color: #3d3a36;
+$menu-active-color: $primary-color;
+
+$dark-layout: #111111;
+$dark-layout-font: #d6c3a3;
+
+// =======================================
+// Menu icon colors
+// =======================================
+$menu-icon-color:
+  #d6c3a3,
+  #b89b72,
+  #cbb38a,
+  #8c7a5b,
+  #f5efe6,
+  $warning-color;
+
+// =======================================
+// Header background themes
+// =======================================
+$color-header-name:
+  beige,
+  gold,
+  dark,
+  premium,
+  luxury,
+  bronze,
+  sand,
+  classic;
+
+$color-header-color:
+  #d6c3a3,
+  #b89b72,
+  #0d0d0d,
+  #cbb38a,
+  #8c7a5b,
+  #b08d57,
+  #f5efe6,
+  #6f6a63;
+
+$color-header-color2:
+  #f5efe6,
+  #d6c3a3,
+  #1a1a1a,
+  #e6d4b8,
+  #b89b72,
+  #d2b48c,
+  #faf8f3,
+  #8d877f;
+
+// =======================================
+// Menu background
+// =======================================
+$color-menu-name:
+  beige,
+  gold,
+  dark,
+  premium;
+
+$color-menu-color:
+  #d6c3a3,
+  #b89b72,
+  #0d0d0d,
+  #111111;
+
+// =======================================
+// Menu gradient
+// =======================================
+$color-menu-gradient-name:
+  beige,
+  gold,
+  premium,
+  dark;
+
+$color-menu-gradient-color:
+  linear-gradient(to bottom, #0d0d0d 0%, #1a1a1a 100%),
+  linear-gradient(to bottom, #d6c3a3 0%, #b89b72 100%),
+  linear-gradient(to bottom, #111111 0%, #3a3127 100%),
+  linear-gradient(to bottom, #000000 0%, #1e1e1e 100%);
+
+// =======================================
+// Active colors
+// =======================================
+$color-active-name: beige, gold, dark, premium;
+$color-active-color: #d6c3a3, #b89b72, #0d0d0d, #8c7a5b;
+
+// =======================================
+// Titles
+// =======================================
+$color-title-name: beige, gold, dark, premium;
+$color-title-color: #d6c3a3, #b89b72, #0d0d0d, #8c7a5b;
+
+// =======================================
+// Tipografía
+// =======================================
+$theme-font-family: 'Inter', sans-serif;
+$theme-font-size: 14px;
+$theme-background: #faf8f3;
+$theme-font-color: #222;
+$theme-heading-color: #0d0d0d;
+
+// Opcional para títulos principales
+$theme-heading-font-family: 'Playfair Display', serif;
+
+// =======================================
+// Utility colors
+// =======================================
+$color-name:
+  c-beige,
+  c-gold,
+  c-success,
+  c-warning,
+  c-dark;
+
+$color-color:
+  $primary-color,
+  $warning-color,
+  $success-color,
+  $info-color,
+  $dark-color;
+
+$color-bt-name:
+  primary,
+  danger,
+  success,
+  warning,
+  info,
+  premium;
+
+$color-bt-color:
+  $primary-color,
+  $danger-color,
+  $success-color,
+  $warning-color,
+  $info-color,
+  $purple-color;
+
+// =======================================
+// Forms
+// =======================================
+$form-bg: #f5efe6;
+
+// =======================================
+// Bootstrap variables
+// =======================================
+$yiq-contrasted-threshold: 200 !default;
+$yiq-dark-color: #0d0d0d;
+$yiq-light-color: #faf8f3;
+
+$theme-color-interval: 8%;
+$alert-bg-level: -10;
+$alert-border-level: -9;
+$alert-color-level: 6;
+
+// =======================================
+// Cards
+// =======================================
+$card-shadow: 0 10px 30px rgba(13, 13, 13, 0.08);
+$card-header-border: 0px solid #e8dfd2;
+
+// =======================================
+// Extras recomendados
+// =======================================
+$border-radius-sm: 8px;
+$border-radius-md: 12px;
+$border-radius-lg: 18px;
+
+$button-primary-bg: #d6c3a3;
+$button-primary-hover: #b89b72;
+$button-primary-text: #0d0d0d;
+
+$footer-background: #0d0d0d;
+$footer-text: #d6c3a3;

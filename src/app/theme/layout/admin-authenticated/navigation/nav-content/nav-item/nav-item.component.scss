@@ -1,0 +1,25 @@
+.nav-link {
+  color: var(--sidebar-text-color);
+  transition: color 0.3s ease, background-color 0.3s ease;
+
+  &:hover {
+    color: var(--sidebar-hover-text);
+  }
+}
+
+/* Item activo */
+li.active > .nav-link {
+  color: var(--beige-primary) !important;
+  font-weight: 600;
+
+  .pcoded-micon i,
+  .pcoded-mtext {
+    color: var(--beige-primary) !important;
+  }
+}
+
+/* Opcional: fondo sutil para destacar */
+li.active > .nav-link {
+  background: rgba(212, 184, 150, 0.08);
+  border-radius: 8px;
+}

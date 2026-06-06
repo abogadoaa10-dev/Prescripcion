@@ -1,0 +1,157 @@
+<div class="modal-header bg-c-yellow">
+  <h4 class="modal-title">Procesos asociados</h4>
+  <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.close('Close click')"></button>
+</div>
+<div class="modal-body" style="    overflow-x: auto;">
+  <table class="table table-main  m-b-0" style=" width: 100%;     padding-top: 0px;">
+    <thead>
+      <tr>
+        <th>
+          <span>
+            Carga
+          </span>
+        </th>
+        <th>
+          <span>
+            Municipio
+          </span>
+        </th>
+        <th class="text-center">
+          <span>
+            Número de radicado </span>
+        </th>
+        <th class="text-center">
+          <span>Proceso Tipo proceso</span>
+        </th>
+        <th class="text-center">
+          <span>Nro Multas </span>
+        </th>
+        <th class="text-center">
+          <span>Proceso Tiene multas alcoholemia </span>
+        </th>
+
+        <th class="text-center">
+          <span> Valor por multa </span>
+        </th>
+
+        <th class="text-center">
+          <span>Tutela </span>
+        </th>
+        <th class="text-center">
+          <span>Resultado </span>
+        </th>
+
+        <th class="text-center">
+          <span>Descarga del SIMIT</span>
+        </th>
+        <th class="text-center">
+          <span>Nro Multas Exoneradas</span>
+        </th>
+        <th class="text-center">
+          <span>Estado</span>
+        </th>
+        <th class="text-center">
+          <span>Fecha en BD</span>
+        </th>
+        <th class="text-center">
+          <span>Fecha en excel </span>
+        </th>
+
+
+      </tr>
+    </thead>
+
+    <tbody>
+
+      @for (process of usuario.procesos; track process) {
+      <tr style="cursor: pointer;">
+        <td style="    text-align: center;padding-top: 5px;">
+          @if(process.listoCarga) { <b class="text-success">
+            <i style="    font-size: 25px; text-align: center;" class="feather icon-check-circle"></i>
+
+          </b> }
+
+        </td>
+        <td>
+          {{ process.municipio }}
+        </td>
+        <td class="text-center">
+          {{process.radicado }}
+        </td>
+        <td class="text-center">
+          {{ process.tipoProceso }}
+        </td>
+        <td class="text-center">
+          {{ process.numeroMultas }}
+        </td>
+        <td class="text-center">
+          {{ process.alcholemia }}
+        </td>
+        <td class="text-center">
+          @if(process.valorMulta) {
+          ${{ process.valorMulta | number }}
+          }@else {
+          -
+          }
+        </td>
+
+        <td class="text-center">
+          @if(process.tutela) {
+          {{ process.tutela }}
+          }@else {
+          -
+          }
+        </td>
+        <td class="text-center">
+          @if(process.resultado) {
+          {{ process.resultado }}
+          }@else {
+          -
+          }
+        </td>
+
+
+        <td class="text-center">
+          @if(process.descargaSimit) {
+          {{ process.descargaSimit }}
+          }@else {
+          -
+          }
+        </td>
+        <td class="text-center">
+          @if(process.numeroMultasExoneradas) {
+          {{ process.numeroMultasExoneradas }}
+          }@else {
+          -
+          }
+        </td>
+        <td class="text-center">
+          <b>{{ process.estadoActual }}</b>
+        </td>
+        <td class="text-center">
+          @if(process.fecha_ModificacionDb) {
+          {{ process.fecha_ModificacionDb | date:'dd/MM/yyyy' }}
+
+          }@else{
+            CLIENTE NUEVO
+          }
+
+        </td>
+        <td class="text-center">
+          @if(process.fecha_ModificacionDb) {
+          {{ process.fecha_modificacionExcel | date:'dd/MM/yyyy' }}
+
+          }@else{
+            CLIENTE NUEVO
+          }
+        </td>
+
+      </tr>
+      }
+    </tbody>
+
+  </table>
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-outline-secondary" (click)="activeModal.close('Close click')">Cerrar</button>
+</div>

@@ -1,0 +1,25 @@
+[debug] [2026-06-06T03:16:41.218Z] ----------------------------------------------------------------------
+[debug] [2026-06-06T03:16:41.231Z] Command:       /usr/local/bin/node /usr/local/bin/firebase init
+[debug] [2026-06-06T03:16:41.231Z] CLI Version:   14.7.0
+[debug] [2026-06-06T03:16:41.231Z] Platform:      darwin
+[debug] [2026-06-06T03:16:41.231Z] Node Version:  v22.13.1
+[debug] [2026-06-06T03:16:41.232Z] Time:          Fri Jun 05 2026 22:16:41 GMT-0500 (Colombia Standard Time)
+[debug] [2026-06-06T03:16:41.232Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-06-06T03:16:41.421Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-06-06T03:16:41.422Z] > authorizing via signed-in user (julianmp2278@gmail.com)
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  /Users/admin/Desktop/jorge alfredo abogado
+
+Before we get started, keep in mind:
+
+  * You are initializing within an existing Firebase project directory
+

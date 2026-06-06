@@ -1,0 +1,75 @@
+<div class="auth-wrapper">
+  <div class="auth-content">
+    <div class="card">
+      <div class="row align-items-center text-center">
+        <div class="col-md-12">
+          <div class="card-body">
+
+            <img src="assets/img/logo.png" alt="logo" class="img-fluid mb-4" />
+
+            <h4 class="mb-3 f-w-400">Iniciar Sesión</h4>
+
+            <form [formGroup]="formLogin" (ngSubmit)="iniciarSesion()">
+
+              <!-- Correo -->
+              <div class="input-group mb-3">
+                <span class="input-group-text">
+                  <i class="feather icon-mail"></i>
+                </span>
+
+                <input
+                  type="email"
+                  class="form-control"
+                  placeholder="Correo electrónico"
+                  formControlName="email"
+                />
+              </div>
+
+              <!-- Contraseña -->
+              <div class="input-group mb-3">
+                <span class="input-group-text">
+                  <i class="feather icon-lock"></i>
+                </span>
+
+                <input
+                  type="password"
+                  class="form-control"
+                  placeholder="Contraseña"
+                  formControlName="password"
+                />
+              </div>
+
+              <!-- Guardar sesión -->
+              <div class="form-group text-start mt-2">
+                <div class="checkbox checkbox-primary d-inline">
+                  <input
+                    type="checkbox"
+                    id="checkbox-fill-a1"
+                    formControlName="remember"
+                  />
+                  <label for="checkbox-fill-a1" class="cr">
+                    Guardar sesión
+                  </label>
+                </div>
+              </div>
+
+              <!-- Botón -->
+              <div class="d-grid">
+                <button
+                  class="btn btn-primary mb-4"
+                  type="submit"
+                  [disabled]="loading"
+                  style="margin:auto;"
+                >
+                  {{ loading ? 'Ingresando...' : 'Ingresar' }}
+                </button>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
